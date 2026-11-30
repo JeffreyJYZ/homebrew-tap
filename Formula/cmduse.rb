@@ -9,25 +9,25 @@ class Cmduse < Formula
   # builds because they run on any distro regardless of glibc version.
   on_macos do
     on_arm do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.7/cmduse-0.8.7-aarch64-apple-darwin.tar.gz"
-      sha256 "cc4e1c11048b112d4439cffaaf1a90866d905bdec1e18ee404deebb60277ea29"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.8/cmduse-0.8.8-aarch64-apple-darwin.tar.gz"
+      sha256 "abeacfa1d4f2ad69959acdad82b0337df9212158420cc60875b5609dc383cdbb"
     end
 
     on_intel do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.7/cmduse-0.8.7-x86_64-apple-darwin.tar.gz"
-      sha256 "05a59642358e989a775ffa09abea51719f5742a516eb3147db36c423d04e4057"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.8/cmduse-0.8.8-x86_64-apple-darwin.tar.gz"
+      sha256 "15fa792ae174cc9d8628b0f600a51ab549b5068ae4e4d394ce4919a8e10652c7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.7/cmduse-0.8.7-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "8cccc544fb3ae935031a7dbeaf5a194c7165b476bea169b1a2432340fe6c2aa9"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.8/cmduse-0.8.8-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "949c667a5dc44b0023a08215d7aaa7e3d1bbd9dc96f30b60ea45b9912cd7a86c"
     end
 
     on_intel do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.7/cmduse-0.8.7-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "81944e9198da2f484c0bc61ad831c71769526a7850272f6c844815a581ea2b0e"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.8/cmduse-0.8.8-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "90ae5e5cfc862f1e1e0e5104427fc0aa1628b653ab209dacdac775f49c577d48"
     end
   end
 
