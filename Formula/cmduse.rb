@@ -9,30 +9,30 @@ class Cmduse < Formula
   # builds because they run on any distro regardless of glibc version.
   on_macos do
     on_arm do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.10/cmduse-0.8.10-aarch64-apple-darwin.tar.gz"
-      sha256 "15c1ee3b319d6fe8f59eab4daf892178b615202a97a927795297eda2238ff229"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.0/cmduse-0.9.0-aarch64-apple-darwin.tar.gz"
+      sha256 "fe7bb6d1d45b71f8c68975a307f7c39f5fa0e36c78c8572876b77e2aaf1569d2"
     end
 
     on_intel do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.10/cmduse-0.8.10-x86_64-apple-darwin.tar.gz"
-      sha256 "f2ae90d7665ab3a911bbdd6419457bb787a54495b1762c283bfff8bf41bbeb2e"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.0/cmduse-0.9.0-x86_64-apple-darwin.tar.gz"
+      sha256 "49c28bf00c07ce87dc4f36c4e5860e634bb7afcfa1bb7fbf7622210ad47e45d2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.10/cmduse-0.8.10-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "5e070377698f23e655fdb52775747a10b1102d5c1afc7064c32a3234573e5fb8"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.0/cmduse-0.9.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "9ae89f25076414f1dd73648e7e11c4d9bdc707a17e958086be4db509ec6ddd11"
     end
 
     on_intel do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.8.10/cmduse-0.8.10-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "f3516e61c709411bee3f296024a8cce97a317cb361193b44b1cc70d4495e5783"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.0/cmduse-0.9.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "15ab070758845907958d86e2972d68e728b3159ddec76d1b005e6cb941060341"
     end
   end
 
   def install
-    bin.install "cmduse", "ocuse", "arkuse", "oduse", "cmdusedev", "ocusedev", "arkusedev", "odusedev"
+    bin.install "cmduse", "ocuse", "arkuse", "oduse", "quse", "cmdusedev", "ocusedev", "arkusedev", "odusedev", "qusedev"
     man1.install "cmduse.1"
   end
 
