@@ -4,8 +4,8 @@ class Crust < Formula
   license "MIT"
 
   on_macos do
-    url "https://github.com/JeffreyJYZ/crust/archive/refs/tags/v0.2.47.tar.gz"
-    sha256 "b1c11e4ee0be86fb94197d4673afc8a2ea1ffad170c11b99c6cd278f16f38f8f"
+    url "https://github.com/JeffreyJYZ/crust/archive/refs/tags/v0.2.48.tar.gz"
+    sha256 "d1be1c8c70cf351e172edfd835ed65f19da3d28dc39e9e5ed338ec6d1c03a95e"
   end
 
   # Linux uses the standalone executable attached to the same tag. It is a bare ELF file,
@@ -14,12 +14,12 @@ class Crust < Formula
   # tag (CI uploads the binaries after the tap PR opens -- see that PR's body).
   on_linux do
     on_arm do
-      url "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.47/crust-0.2.47-linux-arm64"
-      sha256 "071476cc41202da1b21625ea3c7f4cf871a71fe2dd6fce457dc66053158bf17d"
+      url "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.48/crust-0.2.48-linux-arm64"
+      sha256 "0bbe246ce9616d55962439280be784006ca0e5f52ad12e0de3b4d612ec29b009"
     end
     on_intel do
-      url "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.47/crust-0.2.47-linux-x64"
-      sha256 "bfc07ef0624ba4952f8c4cde60cf646caffb6c475759247d2bbd2d8290f4bcb5"
+      url "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.48/crust-0.2.48-linux-x64"
+      sha256 "af454c661af34441a9e1953021d9a7349b9721f3183b9a091c2656d9c6f77a6f"
     end
   end
 
@@ -75,7 +75,7 @@ class Crust < Formula
   end
 
   test do
-    assert_match "0.2.47", shell_output("#{bin}/crust --version")
+    assert_match "0.2.48", shell_output("#{bin}/crust --version")
     assert_match "crust init", shell_output("#{bin}/crust --help")
     # init reads the shipped templates through the package root, so this is the
     # check that the install layout is complete rather than merely present.
