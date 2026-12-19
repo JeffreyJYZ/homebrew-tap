@@ -9,25 +9,25 @@ class Cmduse < Formula
   # builds because they run on any distro regardless of glibc version.
   on_macos do
     on_arm do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.2/cmduse-0.9.2-aarch64-apple-darwin.tar.gz"
-      sha256 "b22b6a86e933366ab05136af9f35b8192c064bb10e93ab99540b243cab5a6fe2"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.3/cmduse-0.9.3-aarch64-apple-darwin.tar.gz"
+      sha256 "9c947bd7bd44ce763ef784b124c7026a064510ed9ed9011dbaffb37ecf41ef96"
     end
 
     on_intel do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.2/cmduse-0.9.2-x86_64-apple-darwin.tar.gz"
-      sha256 "c45da6db704f081eac1723eeb65c761e79aeefb5efb7c4f1cd3492d53c1e27a8"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.3/cmduse-0.9.3-x86_64-apple-darwin.tar.gz"
+      sha256 "30ee446af6f1bd7ada64cc17693bb81634cd886105b660bdc7298de445db5f4f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.2/cmduse-0.9.2-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "c489584944894357dd234666f3570b7f51539fea691990c7baefe914daf55021"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.3/cmduse-0.9.3-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "c27e3d90e7f7af94f746e502a580caf18357ef416ecbd6206c7d88146755ff01"
     end
 
     on_intel do
-      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.2/cmduse-0.9.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "b571c1ba22d4b5253e2e5aa573efc7fc764be1ff50e8ff0b1f7fea7e3269c919"
+      url "https://github.com/JeffreyJYZ/cmdcode-tools/releases/download/cmduse-v0.9.3/cmduse-0.9.3-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "8d8740ee1f010c3c0341fce4f5946d4448b8cf9051012ba706cc16c35a819c98"
     end
   end
 
