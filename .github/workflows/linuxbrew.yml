@@ -1,0 +1,48 @@
+name: Linuxbrew test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linuxbrew:
+    name: Linuxbrew (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      # For a tap repository this action also checks out the PR commit into the
+      # tap path and trusts the tap, so the formula under test is the PR's file.
+      - name: Set up Homebrew and check out the tap under test
+        id: homebrew
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2
+
+      - name: Show the formula under test
+        run: |
+          eval "$(brew shellenv)"
+          brew --version
+          echo "tap=${{ steps.homebrew.outputs.tap-name }}"
+          echo "commit=$(git rev-parse HEAD)"
+          test -f Formula/crust.rb
+
+      - name: Install crust from the checked-out formula
+        run: |
+          eval "$(brew shellenv)"
+          brew install --formula --verbose "${{ steps.homebrew.outputs.tap-name }}/crust"
+
+      - name: Run the formula test block
+        run: |
+          eval "$(brew shellenv)"
+          brew test --verbose "${{ steps.homebrew.outputs.tap-name }}/crust"
+
+      - name: Verify the installed binary
+        run: |
+          eval "$(brew shellenv)"
+          "$(brew --prefix)/bin/crust" --version
