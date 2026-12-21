@@ -79,7 +79,8 @@ class Crust < Formula
     assert_match "crust init", shell_output("#{bin}/crust --help")
     # init reads the shipped templates through the package root, so this is the
     # check that the install layout is complete rather than merely present.
-    system bin/"crust", "init", "probe", "--react", dir: testpath
+    # brew test already runs in testpath, so no dir argument is needed.
+    system bin/"crust", "init", "probe", "--react"
     assert_predicate testpath/"probe/crust.config.ts", :exist?
     assert_predicate testpath/"probe/src/main.tsx", :exist?
   end
