@@ -1,6 +1,6 @@
 # Homebrew tap
 
-Formulae and casks for [JeffreyJYZ](https://github.com/JeffreyJYZ)'s tools.
+Formulae and casks for my tools.
 
 ## Install
 
