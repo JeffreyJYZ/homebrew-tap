@@ -32,6 +32,31 @@ jobs:
           echo "commit=$(git rev-parse HEAD)"
           test -f Formula/crust.rb
 
+      - name: Wait for the release asset to be published
+        run: |
+          eval "$(brew shellenv)"
+          asset_url="$(brew info --json=v2 "${{ steps.homebrew.outputs.tap-name }}/crust" \
+            | jq -r '.formulae[0].urls.stable.url')"
+          if [[ -z "$asset_url" || "$asset_url" == null ]]; then
+            echo "::error::No stable URL found for the checked-out crust formula"
+            exit 1
+          fi
+          available=no
+          deadline=$((SECONDS + 600))
+          while [[ "$available" == no && $SECONDS -lt $deadline ]]; do
+            if curl --fail --silent --show-error --head --location --max-time 20 \
+              "$asset_url" > /dev/null; then
+              available=yes
+            else
+              sleep 15
+            fi
+          done
+          if [[ "$available" != yes ]]; then
+            echo "::error::Release asset did not become available within 10 minutes: $asset_url" >&2
+            exit 1
+          fi
+          echo "release asset available: $asset_url"
+
       - name: Install crust from the checked-out formula
         run: |
           eval "$(brew shellenv)"
